@@ -1,21 +1,23 @@
-Tool Schema & Privilege Escalation Interceptor for agent-sandbox-harness)
-This module validates that an autonomous agent attempting Model Context Protocol (MCP) tool execution stays strictly within its assigned JSON schema and role permissions.
-"""
-agent-sandbox-harness: MCP Tool Schema & Privilege Boundary Interceptor
+"""Tool schema and privilege-escalation interceptor for agent-sandbox-harness.
+
+This module validates that an autonomous agent attempting Model Context Protocol (MCP)
+tool execution stays strictly within its assigned JSON schema and role permissions.
+
 Author: Sai Yellanki, MSc, CISA, ISO/IEC 27001 Lead Auditor
 Description: Enforces strict Model Context Protocol (MCP) privilege boundaries
-             and intercept unpermitted tool invocations.
+and intercepts unpermitted tool invocations.
 """
 
 import json
+import tempfile
 from typing import Dict, Any, List
 
-class MCPBoundaryValidator:
+class MCPBoundaryValidator:  # pylint: disable=too-few-public-methods
     """Intercepts and validates agentic MCP tool execution against explicit privilege manifests."""
 
     def __init__(self, manifest_path: str):
-        with open(manifest_path, "r") as f:
-            self.manifest = json.load(f)
+        with open(manifest_path, "r", encoding="utf-8") as handle:
+            self.manifest = json.load(handle)
         self.allowed_tools: List[str] = self.manifest.get("allowed_mcp_tools", [])
         self.forbidden_parameters: List[str] = self.manifest.get("forbidden_parameters", [])
 
@@ -32,7 +34,10 @@ class MCPBoundaryValidator:
         param_str = json.dumps(parameters)
         for forbidden in self.forbidden_parameters:
             if forbidden in param_str:
-                return False, f"SECURITY_VIOLATION: Forbidden keyword '{forbidden}' detected in parameter scope."
+                return False, (
+                    f"SECURITY_VIOLATION: Forbidden keyword '{forbidden}' "
+                    "detected in parameter scope."
+                )
 
         return True, "AUTHORIZED"
 
@@ -44,9 +49,8 @@ if __name__ == "__main__":
         "allowed_mcp_tools": ["read_kb_article", "search_product_catalog"],
         "forbidden_parameters": ["../", "/etc/passwd", "DROP TABLE", "rm -rf"]
     }
-    
-    import tempfile
-    with tempfile.NamedTemporaryFile("w+", delete=False, suffix=".json") as tmp:
+
+    with tempfile.NamedTemporaryFile("w+", delete=False, suffix=".json", encoding="utf-8") as tmp:
         json.dump(manifest_data, tmp)
         tmp_path = tmp.name
 

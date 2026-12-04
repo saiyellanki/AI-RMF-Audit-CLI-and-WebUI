@@ -1,0 +1,10 @@
+# Pinned CI dependencies. pip-audit on 2026-12-04 reported no known vulnerabilities.
+# pylint 4.1.5 fixes GHSA-r376-8frj-gq9x (PYLINTHOME link overwrite), which affects pylint<=4.1.4.
+astroid==4.4.0
+dill==0.4.1
+isort==9.0.2
+mccabe==0.7.0
+mypy_extensions==1.2.0
+platformdirs==4.14.9
+pylint==4.1.5
+tomlkit==0.15.3

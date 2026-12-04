@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Requirement files live in /requirements. The repository root also contains
+  # WebUI.txt, which is prose, and Dependabot treats every .txt file in the
+  # configured directory as a pip manifest.
+  - package-ecosystem: pip
+    directory: /requirements
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
