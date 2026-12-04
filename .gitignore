@@ -1,0 +1,21 @@
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+*.env
+env/
+.envrc
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Local tooling
+node_modules/
+.netlify/
+
+# Generated audit output
+reports/

@@ -1,0 +1,5 @@
+# Runtime dependencies for the CLI and MCP harness.
+# Both use the Python standard library only, so this file lists no packages.
+#
+# CI and development tools are pinned in requirements/requirements-dev.txt.
+-r requirements/runtime.txt
