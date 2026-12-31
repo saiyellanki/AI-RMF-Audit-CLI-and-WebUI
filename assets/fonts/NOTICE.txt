@@ -1,0 +1,13 @@
+This directory vendors subsetted webfonts for the AI RMF Audit WebUI.
+
+Inter
+Copyright 2016 The Inter Project Authors
+Licensed under the SIL Open Font License, Version 1.1
+https://scripts.sil.org/OFL
+https://github.com/rsms/inter
+
+JetBrains Mono
+Copyright 2020 The JetBrains Mono Project Authors
+Licensed under the SIL Open Font License, Version 1.1
+https://scripts.sil.org/OFL
+https://github.com/JetBrains/JetBrainsMono

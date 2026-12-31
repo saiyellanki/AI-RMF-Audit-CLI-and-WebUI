@@ -47,6 +47,9 @@ Produces cryptographically signed, timestamped JSON execution logs ready for ing
 
 ISO 42001 A.9.2
 
+Web Dashboard
+  Open `index.html` locally or through GitHub Pages. The dashboard runs the same two interrogation tests in the browser, keeps the API key in the current session, and exports the evidence JSON. Light mode is the default; use the header control to switch to the institutional dark theme.
+
 Quickstart (Prerequisites)
   Python 3.11+
   Target LLM or Agentic API endpoint URL
